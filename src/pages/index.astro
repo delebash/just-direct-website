@@ -1,0 +1,33 @@
+---
+import Downloads from "../components/Downloads.astro";
+import Site from "../layouts/Site.astro";
+import { routes, site } from "../data/site.js";
+---
+<Site page="overview">
+  <section class="wrap hero">
+    <p class="kicker">{site.tagline}</p>
+    <h1>{site.headline[0]}<br /><em>{site.headline[1]}</em></h1>
+    <p class="lede">{site.description}</p>
+    <div class="actions">
+      <a class="button primary" href={routes.download}>Download {site.name} <span aria-hidden="true">↓</span></a>
+      <a class="button" href={routes.features}>Explore features <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="hero-figure">
+      <a class="screen" href={routes.asset(site.hero.image)} aria-label={`View full-size ${site.hero.label} screenshot`}>
+        <img src={routes.asset(site.hero.image)} alt={site.hero.alt} width={site.hero.width} height={site.hero.height} fetchpriority="high" />
+      </a>
+      <figcaption>{site.hero.label}<span>{site.hero.caption}</span></figcaption>
+    </figure>
+  </section>
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>{site.workflowTitle}</h2>
+      <p>{site.workflowIntro}</p>
+    </div>
+    <ol class="workflow">
+      {site.steps.map(({ title, body }) => <li><h3>{title}</h3><p>{body}</p></li>)}
+    </ol>
+    <a class="text-link" href={routes.features}>See everything {site.name} can do <span aria-hidden="true">→</span></a>
+  </section>
+  <Downloads />
+</Site>

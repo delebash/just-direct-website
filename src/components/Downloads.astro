@@ -1,0 +1,16 @@
+---
+import { routes, site } from "../data/site.js";
+---
+<section class="wrap section downloads" id="download">
+  <div class="section-head">
+    <h2>Download {site.name}</h2>
+    <p>{site.downloadNote}</p>
+  </div>
+  <ul class="platforms" aria-label="Supported platforms">
+    {site.platforms.map(([name, detail]) => <li><strong>{name}</strong><span>{detail}</span></li>)}
+  </ul>
+  <div class="actions">
+    <a class="button primary" href={routes.releases}>Get the latest release <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href={routes.docs}>Installation guide <span aria-hidden="true">→</span></a>
+  </div>
+</section>

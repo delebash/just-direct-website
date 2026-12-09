@@ -1,0 +1,30 @@
+{
+  "name": "just-direct-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-docs.js --from local",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync-docs.js --from release",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "node scripts/deploy.js"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.10",
+    "astro": "^7.4.7"
+  },
+  "devDependencies": {
+    "front-matter": "^4.0.2",
+    "sharp": "^0.35.5"
+  },
+  "allowScripts": {
+    "sharp": false
+  },
+  "justSite": {
+    "appRepo": "delebash/just-direct",
+    "appDir": "../just-direct",
+    "siteRepo": "delebash/just-direct-website"
+  }
+}

@@ -1,0 +1,45 @@
+---
+import { routes, site } from "../data/site.js";
+import "../styles/site.css";
+
+const { page } = Astro.props;
+const overview = page === "overview";
+const title = overview ? `${site.name} | ${site.tagline}` : `Features | ${site.name}`;
+const description = overview ? site.description : site.featuresIntro;
+---
+<!doctype html>
+<html lang="en" data-product={site.product}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.url.href} />
+    <link rel="icon" href={routes.asset("icon.png")} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(routes.asset(site.hero.image), Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top wrap">
+      <a class="brand" href={routes.home}><img src={routes.asset("icon.png")} alt="" width="36" height="36" />{site.name}</a>
+      <nav aria-label="Main">
+        <a href={routes.home} aria-current={overview ? "page" : undefined}>Overview</a>
+        <a href={routes.features} aria-current={overview ? undefined : "page"}>Features</a>
+        <a href={routes.docs}>Docs</a>
+      </nav>
+      <a class="download-link" href={routes.download}>Download <span aria-hidden="true">↓</span></a>
+    </header>
+    <main id="content" tabindex="-1"><slot /></main>
+    <footer class="wrap footer">
+      <a class="brand" href={routes.home}><img src={routes.asset("icon.png")} alt="" width="30" height="30" />{site.name}</a>
+      <nav aria-label="Resources">
+        <a href={routes.docs}>User guide</a>
+        <a href={routes.changelog}>What’s new</a>
+        <a href={routes.dev}>Developer docs</a>
+        <a href={routes.repo}>GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>
