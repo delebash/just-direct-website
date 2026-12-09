@@ -37,7 +37,6 @@ export const site = {
   "features": [
     {
       "slug": "planning",
-      "nav": "Planning",
       "title": "Story, cards, and shots",
       "body": "Plan your story as an editable sequence and reuse the same visual references across shots.",
       "details": [
@@ -57,7 +56,6 @@ export const site = {
     },
     {
       "slug": "clips",
-      "nav": "Clips and dialogue",
       "title": "First frames and moving shots",
       "body": "Generate frame options using the cards, choose a first frame, and use it to make a clip.",
       "details": [
@@ -70,7 +68,6 @@ export const site = {
     },
     {
       "slug": "cut",
-      "nav": "Cut and export",
       "title": "Make the final cut",
       "body": "Review your clips in order, then trim and transition between them.",
       "details": [
@@ -90,7 +87,6 @@ export const site = {
     },
     {
       "slug": "motion",
-      "nav": "Motion capture",
       "title": "Capture a performance",
       "body": "Turn a reference video into motion you can use in a JustDirect shot or export to an animation tool.",
       "details": [

@@ -8,9 +8,6 @@ import { routes, site } from "../data/site.js";
     <p class="kicker">{site.name} features</p>
     <h1>{site.featuresTitle}</h1>
     <p class="lede">{site.featuresIntro}</p>
-    <nav class="jump" aria-label="On this page">
-      {site.features.map((feature) => <a href={`#${feature.slug}`}>{feature.nav}</a>)}
-    </nav>
   </header>
   <div class="wrap">
     {site.features.map((feature) => (
@@ -23,7 +20,7 @@ import { routes, site } from "../data/site.js";
         </div>
         {feature.image && (
           <figure>
-            <a class="screen" href={routes.asset(feature.image.file)} aria-label={`View full-size ${feature.nav} screenshot`}>
+            <a class="screen" href={routes.asset(feature.image.file)} aria-label={`View full-size screenshot for ${feature.title}`}>
               <img src={routes.asset(feature.image.file)} alt={feature.image.alt} width={feature.image.width} height={feature.image.height} loading="lazy" />
             </a>
             <figcaption>{feature.image.caption}</figcaption>
