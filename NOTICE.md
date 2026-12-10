@@ -4,6 +4,8 @@ The family deployment workflow and documentation sync and deploy scripts are fro
 [just-core](https://github.com/delebash/just-core/tree/main/website). The documentation sync
 script and workflow originated in [justwrite-website](https://github.com/delebash/justwrite-website).
 The Starlight content collection uses Starlight’s standard loader and schema.
+The Features page’s pillars, alternating screenshot gallery, and download card layout are
+adapted from the JustWrite website’s `Yours.astro`, `Screenshots.astro`, and `Footer.astro`.
 
 ## just-core
 

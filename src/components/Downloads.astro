@@ -1,16 +1,30 @@
 ---
 import { routes, site } from "../data/site.js";
+
+const { framed = false } = Astro.props;
 ---
-<section class="wrap section downloads" id="download">
-  <div class="section-head">
-    <h2>Download {site.name}</h2>
-    <p>{site.downloadNote}</p>
-  </div>
-  <ul class="platforms" aria-label="Supported platforms">
-    {site.platforms.map(([name, detail]) => <li><strong>{name}</strong><span>{detail}</span></li>)}
-  </ul>
-  <div class="actions">
-    <a class="button primary" href={routes.releases}>Get the latest release <span aria-hidden="true">↗</span></a>
-    <a class="text-link" href={routes.docs}>Installation guide <span aria-hidden="true">→</span></a>
+<section class={framed ? "features-section features-download" : "wrap section downloads"} id="download">
+  <div class={framed ? "features-container download-card" : "downloads-inline"}>
+    <div class={framed ? "download-heading" : "section-head"}>
+      <h2>Download {site.name}</h2>
+      <p>{site.downloadNote}</p>
+    </div>
+    <div class="actions">
+      {framed ? (
+        <>
+          <a class="button" href={routes.repo}>Browse on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href={routes.docs}>Installation guide <span aria-hidden="true">→</span></a>
+          <a class="button primary" href={routes.releases}>Get the latest release <span aria-hidden="true">↗</span></a>
+        </>
+      ) : (
+        <>
+          <a class="button primary" href={routes.releases}>Get the latest release <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={routes.docs}>Installation guide <span aria-hidden="true">→</span></a>
+        </>
+      )}
+    </div>
+    <ul class="platforms" aria-label="Supported platforms">
+      {site.platforms.map(([name, detail]) => <li><strong>{name}</strong><span>{detail}</span></li>)}
+    </ul>
   </div>
 </section>

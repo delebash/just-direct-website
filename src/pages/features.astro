@@ -1,8 +1,12 @@
 ---
 import Downloads from "../components/Downloads.astro";
 import Site from "../layouts/Site.astro";
-import { routes } from "../data/site.js";
+import { routes, site } from "../data/site.js";
 import { walkthrough } from "../data/walkthrough.js";
+
+const shots = walkthrough.groups.flatMap((group) =>
+  group.rows.map((row, index) => ({ ...row, groupAnchor: index === 0 ? group.id : undefined })),
+);
 
 function guideUrl(guide) {
   const [page, anchor] = guide.split("#");
@@ -10,32 +14,54 @@ function guideUrl(guide) {
 }
 ---
 <Site page="features" description={walkthrough.intro}>
-  <header class="wrap page-head">
-    <h1>{walkthrough.title}</h1>
-    <p class="lede">{walkthrough.intro}</p>
-  </header>
-  <div class="wrap feature-tour">
-    {walkthrough.groups.map((group) => (
-      <section class="feature-group" id={group.id} aria-labelledby={`${group.id}-title`}>
-        <h2 id={`${group.id}-title`}>{group.title}</h2>
-        {group.rows.map((row) => (
-          <article class="feature" id={row.id}>
-            <div class="feature-copy">
-              <h3>{row.title}</h3>
-              <p>{row.body}</p>
-              {row.guide && (
-                <a class="text-link" href={guideUrl(row.guide)}>{row.link} <span aria-hidden="true">→</span></a>
-              )}
-            </div>
-            <a class="screen feature-screen" href={routes.asset(row.file)} aria-label={`Enlarge screenshot for ${row.title}`} data-enlarge>
-              <img src={routes.asset(row.file)} alt={row.alt} width={walkthrough.width} height={walkthrough.height} loading="lazy" decoding="async" />
-            </a>
+  <section class="features-section features-values" aria-labelledby="features-title">
+    <div class="features-container">
+      <header class="features-heading">
+        <p class="features-eyebrow">What you keep</p>
+        <h1 id="features-title">{walkthrough.positioning.heading} <em>{walkthrough.positioning.accent}</em></h1>
+        <p class="features-lede">{walkthrough.positioning.lede}</p>
+      </header>
+      <div class="feature-pillars">
+        {walkthrough.positioning.pillars.map((pillar) => (
+          <article class="feature-pillar">
+            <p class="feature-label">{pillar.label}</p>
+            <h2>{pillar.title}</h2>
+            <p class="feature-pillar-body">{pillar.body}</p>
           </article>
         ))}
-      </section>
-    ))}
-  </div>
-  <Downloads />
+      </div>
+      <p class="feature-values-note">{walkthrough.positioning.note}</p>
+    </div>
+  </section>
+  <div class="features-break" aria-hidden="true"></div>
+  <section class="features-section" aria-labelledby="walkthrough-title">
+    <div class="features-container">
+      <header class="features-heading">
+        <p class="features-eyebrow">App walkthrough</p>
+        <h2 id="walkthrough-title">Inside <em>{site.name}.</em></h2>
+        <p class="features-lede">{walkthrough.intro}</p>
+      </header>
+      <div class="feature-gallery">
+        {shots.map((shot) => (
+          <figure class="feature" id={shot.groupAnchor ?? shot.id}>
+            <a class="screen feature-screen" href={routes.asset(shot.file)} aria-label={`Enlarge screenshot for ${shot.title}`} data-enlarge>
+              <img src={routes.asset(shot.file)} alt={shot.alt} width={walkthrough.width} height={walkthrough.height} loading="lazy" decoding="async" />
+            </a>
+            <figcaption class="feature-copy" id={shot.groupAnchor ? shot.id : undefined}>
+              <p class="feature-label">{shot.title}</p>
+              <h3>{shot.heading}</h3>
+              <p class="feature-caption">{shot.body}</p>
+              {shot.guide && (
+                <a class="text-link" href={guideUrl(shot.guide)}>{shot.link} <span aria-hidden="true">→</span></a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="features-break" aria-hidden="true"></div>
+  <Downloads framed />
   <dialog id="screenshot-viewer" aria-label="Full-size screenshot">
     <form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form>
     <img alt="" />

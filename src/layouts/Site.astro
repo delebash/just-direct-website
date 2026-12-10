@@ -7,7 +7,7 @@ const overview = page === "overview";
 const title = overview ? `${site.name} | ${site.tagline}` : `Features | ${site.name}`;
 ---
 <!doctype html>
-<html lang="en" data-product={site.product}>
+<html lang="en" data-product={site.product} data-page={page}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +28,7 @@ const title = overview ? `${site.name} | ${site.tagline}` : `Features | ${site.n
         <a href={routes.features} aria-current={overview ? undefined : "page"}>Features</a>
         <a href={routes.docs}>Docs</a>
       </nav>
-      <a class="download-link" href={routes.download}>Download <span aria-hidden="true">↓</span></a>
+      <a class="download-link" href={overview ? routes.download : "#download"}>Download <span aria-hidden="true">↓</span></a>
     </header>
     <main id="content" tabindex="-1"><slot /></main>
     <footer class="wrap footer">
