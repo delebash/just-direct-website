@@ -5,12 +5,14 @@ import { routes, site } from "../data/site.js";
 ---
 <Site page="overview">
   <section class="wrap hero">
-    <p class="kicker">{site.tagline}</p>
-    <h1>{site.headline[0]}<br /><em>{site.headline[1]}</em></h1>
-    <p class="lede">{site.description}</p>
-    <div class="actions">
-      <a class="button primary" href={routes.download}>Download {site.name} <span aria-hidden="true">↓</span></a>
-      <a class="button" href={routes.features}>Explore features <span aria-hidden="true">→</span></a>
+    <div class="hero-copy">
+      <p class="kicker">{site.tagline}</p>
+      <h1>{site.headline[0]}<br /><em>{site.headline[1]}</em></h1>
+      <p class="lede">{site.description}</p>
+      <div class="actions">
+        <a class="button primary" href={routes.download}>Download {site.name} <span aria-hidden="true">↓</span></a>
+        <a class="button" href={routes.features}>Explore features <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <figure class="hero-figure">
       <a class="screen" href={routes.asset(site.hero.image)} aria-label={`View full-size ${site.hero.label} screenshot`}>

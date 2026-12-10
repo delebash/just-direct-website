@@ -2,10 +2,9 @@
 import { routes, site } from "../data/site.js";
 import "../styles/site.css";
 
-const { page } = Astro.props;
+const { page, description = site.description } = Astro.props;
 const overview = page === "overview";
 const title = overview ? `${site.name} | ${site.tagline}` : `Features | ${site.name}`;
-const description = overview ? site.description : site.featuresIntro;
 ---
 <!doctype html>
 <html lang="en" data-product={site.product}>
