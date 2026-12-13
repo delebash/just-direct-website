@@ -1,5 +1,6 @@
 ---
 import { routes, site } from "../data/site.js";
+import FamilyHeader from "../components/FamilyHeader.astro";
 import "../styles/site.css";
 
 const { page, description = site.description } = Astro.props;
@@ -21,15 +22,13 @@ const title = overview ? `${site.name} | ${site.tagline}` : `Features | ${site.n
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="top wrap">
-      <a class="brand" href={routes.home}><img src={routes.asset("icon.png")} alt="" width="36" height="36" />{site.name}</a>
-      <nav aria-label="Main">
-        <a href={routes.home} aria-current={overview ? "page" : undefined}>Overview</a>
-        <a href={routes.features} aria-current={overview ? undefined : "page"}>Features</a>
-        <a href={routes.docs}>Docs</a>
-      </nav>
+    <FamilyHeader name={site.name} home={routes.home} mark={routes.asset("icon.png")} links={[
+      { href: routes.home, label: "Overview", current: overview },
+      { href: routes.features, label: "Features", current: !overview },
+      { href: routes.docs, label: "Docs" },
+    ]}>
       <a class="download-link" href={overview ? routes.download : "#download"}>Download <span aria-hidden="true">↓</span></a>
-    </header>
+    </FamilyHeader>
     <main id="content" tabindex="-1"><slot /></main>
     <footer class="wrap footer">
       <a class="brand" href={routes.home}><img src={routes.asset("icon.png")} alt="" width="30" height="30" />{site.name}</a>

@@ -24,7 +24,6 @@
   },
   "justSite": {
     "appRepo": "delebash/just-direct",
-    "appDir": "../just-direct",
     "siteRepo": "delebash/just-direct-website"
   }
 }

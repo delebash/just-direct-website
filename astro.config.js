@@ -23,6 +23,7 @@ export default defineConfig({
     starlight({
       title: "JustDirect",
       description: "JustDirect user guide",
+      logo: { src: "./src/assets/mark.png" },
       favicon: "/icon.png",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/delebash/just-direct" }],
       sidebar: [
