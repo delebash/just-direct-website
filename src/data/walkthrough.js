@@ -56,7 +56,7 @@ export const walkthrough = {
         {
           title: "Cards", file: "film-cards.webp",
           heading: "Reuse your visual references.",
-          body: "Keep the cast, locations, props, and visual references consistent across shots. Paint an image for a card or add an image you already have, then reuse the card anywhere it appears.",
+          body: "Keep the cast, locations, props, and visual references consistent across shots. Create an image for a card or add an image you already have, then reuse the card anywhere it appears.",
           alt: "Cards for the film’s cast and lighthouse locations, illustrated with their reference images.",
           guide: "films#cards", link: "Build the film’s reference cards",
         },
@@ -76,7 +76,7 @@ export const walkthrough = {
           title: "Shots", file: "film-shots.webp",
           heading: "Review the film shot by shot.",
           body: "Review the shot list in order, with composition, camera movement, timing, dialogue, and the chosen frame. Reorder shots or edit any entry as the film takes shape.",
-          alt: "Three shots in The Last Light with painted frames, shot descriptions, and dialogue.",
+          alt: "Three shots in The Last Light with created frames, shot descriptions, and dialogue.",
           guide: "films#shots", link: "Work in the Shots tab",
         },
         {
