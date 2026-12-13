@@ -1,4 +1,14 @@
 // SPDX-License-Identifier: MIT
+export const motionCapture = {
+  title: "Motion capture",
+  file: "screenshots/mocap.webp",
+  heading: "Bring a performance into a shot.",
+  body: "Capture body, finger, and face motion from a video or track a webcam live. Export animation, stream live tracking over VMC or OSC, or use a captured pose to guide a film shot.",
+  alt: "JustDirect’s Motion capture screen with Takes and Live tabs and the Add a video button.",
+  guide: "motion-capture",
+  link: "Read the motion capture guide",
+};
+
 export const walkthrough = {
   positioning: {
     heading: "Your film studio,",
@@ -112,15 +122,7 @@ export const walkthrough = {
     },
     {
       id: "motion",
-      rows: [
-        {
-          title: "Motion Capture", file: "screenshots/mocap.webp",
-          heading: "Bring a performance into a shot.",
-          body: "Capture body, finger, and face motion from a video and use the pose to guide a shot. Export animation as FBX, BVH, GLB, USD, or Live Link Face CSV. Send live webcam tracking over VMC or OSC.",
-          alt: "JustDirect Motion Capture with controls for taking motion from a video or working live.",
-          guide: "motion-capture", link: "Capture and export motion",
-        },
-      ],
+      rows: [motionCapture],
     },
     {
       id: "settings",

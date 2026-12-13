@@ -2,6 +2,7 @@
 import Downloads from "../components/Downloads.astro";
 import Site from "../layouts/Site.astro";
 import { routes, site } from "../data/site.js";
+import { motionCapture, walkthrough } from "../data/walkthrough.js";
 ---
 <Site page="overview">
   <section class="wrap hero">
@@ -12,6 +13,7 @@ import { routes, site } from "../data/site.js";
       <div class="actions">
         <a class="button primary" href={routes.download}>Download {site.name} <span aria-hidden="true">↓</span></a>
         <a class="button" href={routes.features}>Explore features <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#motion-capture">Motion capture</a>
       </div>
     </div>
     <figure class="hero-figure">
@@ -30,6 +32,16 @@ import { routes, site } from "../data/site.js";
       {site.steps.map(({ title, body }) => <li><h3>{title}</h3><p>{body}</p></li>)}
     </ol>
     <a class="text-link" href={routes.features}>See everything {site.name} can do <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wrap section feature motion-capture" id="motion-capture" aria-labelledby="motion-capture-title">
+    <div class="motion-capture-copy">
+      <h2 id="motion-capture-title">{motionCapture.title}</h2>
+      <p>{motionCapture.body}</p>
+      <a class="text-link" href={routes.guide(motionCapture.guide)}>{motionCapture.link} <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="screen feature-screen" href={`${routes.features}#motion`} aria-label="See motion capture in the app walkthrough">
+      <img src={routes.asset(motionCapture.file)} alt={motionCapture.alt} width={walkthrough.width} height={walkthrough.height} loading="lazy" decoding="async" />
+    </a>
   </section>
   <Downloads />
 </Site>
